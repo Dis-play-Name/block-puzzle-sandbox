@@ -1,0 +1,439 @@
+body.workshop:not(.inBin) main {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+body.workshop:not(.inBin) #helpBtn,
+body.workshop:not(.inBin) #replayBtn,
+body.workshop:not(.inBin) #titleReplayBtn,
+body.workshop:not(.inBin) .homeName {
+  display: none !important;
+}
+body.workshop:not(.inBin) .brand::after {
+  content: 'Sandbox';
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+body.workshop:not(.inBin) .hint-slot {
+  display: none;
+}
+body.workshop:not(.inBin).aiming .hint-slot {
+  display: block;
+  max-width: 320px;
+}
+@media (max-width: 680px) {
+  body.workshop:not(.inBin).aiming .hint-slot {
+    display: none;
+  }
+}
+body.workshop:not(.inBin) footer {
+  justify-content: center;
+  gap: 12px;
+  padding-block: 7px;
+}
+body.workshop:not(.inBin) .tools {
+  gap: 14px;
+}
+.studio,
+.studio * {
+  box-sizing: border-box;
+}
+.studio {
+  font:
+    600 14px system-ui,
+    sans-serif;
+  color: #493324;
+  accent-color: #bf522d;
+}
+.studio button,
+.studio select,
+.studio input:not([type='checkbox'], [type='range']) {
+  min-height: 38px;
+  padding: 6px 12px;
+  font: inherit;
+  color: #754729;
+  border: 1px solid #e4c5a0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px #e9cda9;
+}
+.studio button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.studio button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.studio button:hover:not(:disabled) {
+  border-color: #d58448;
+}
+.studio button.hot,
+.studio button[aria-pressed='true'] {
+  background: #ff794e;
+  color: #3b180a;
+  border-color: #de6336;
+  box-shadow: 0 2px #c65023;
+  font-weight: 800;
+}
+.studio input[type='checkbox'] {
+  width: 21px;
+  height: 21px;
+}
+.studio input[type='range'] {
+  width: min(135px, 35vw);
+}
+.studio input[type='number'] {
+  width: 100px;
+}
+.studio input[type='text'] {
+  min-width: 0;
+  width: 170px;
+  flex: 1;
+}
+.studio input[type='color'] {
+  width: 50px;
+  padding: 2px;
+}
+.studio select {
+  max-width: 100%;
+  min-width: 0;
+}
+.studio .row,
+#belt {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#belt {
+  justify-content: center;
+  padding: 7px 10px 9px;
+  background: #fff8ec;
+  border-block: 1px solid #e9d5bb;
+  z-index: 3;
+}
+#belt[hidden],
+.studio [hidden] {
+  display: none !important;
+}
+#belt button {
+  padding-inline: 11px;
+}
+#sheet {
+  padding: 0;
+  max-width: 96vw;
+  max-height: 94dvh;
+  border: 1px solid #e7c59f;
+  box-shadow:
+    0 6px #deb788,
+    0 16px 50px #66331e33;
+  background: #fffaf1;
+  border-radius: 19px;
+  width: 490px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#sheet::backdrop {
+  background: #39221150;
+}
+#sheet .top {
+  position: sticky;
+  top: 0;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff6e8;
+  z-index: 2;
+  border-bottom: 1px solid #eedcc5;
+}
+#sheet h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+#sheet h3 {
+  font-size: 15px;
+  color: #9c4729;
+  margin: 16px 0 5px;
+}
+#sheet .pad {
+  padding: 14px 18px 20px;
+}
+#sheet .field {
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #f2e6d6;
+}
+#sheet .field > span {
+  margin-right: auto;
+}
+.studio .row + .row {
+  margin-top: 10px;
+}
+.studio .row > * {
+  flex: auto;
+}
+.studio .award small {
+  line-height: 1.45;
+}
+#notice {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #d5ae7d;
+  background: #fff9ef;
+  padding: 10px 16px;
+  z-index: 1000;
+  white-space: normal;
+  width: max-content;
+  max-width: 90vw;
+  pointer-events: none;
+}
+#sheet #notice {
+  position: sticky;
+  transform: none;
+  top: 70px;
+  left: 10px;
+  margin-bottom: -35px;
+}
+.studio .award {
+  display: grid;
+  grid-template-columns: 48px auto;
+  gap: 13px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #efddc4;
+}
+.studio .award canvas {
+  width: 48px;
+}
+.studio .locked canvas {
+  filter: grayscale(1);
+  opacity: 0.58;
+}
+.studio small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #795d46;
+  display: block;
+  margin-top: 4px;
+}
+.studio progress {
+  width: 100%;
+  height: 10px;
+  accent-color: #359265;
+}
+#sheet.editor {
+  width: 880px;
+}
+.editor .workspace {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) minmax(270px, 1fr);
+  gap: 20px;
+}
+.editor .grid {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  gap: 2px;
+  touch-action: none;
+  padding: 6px;
+  border-radius: 12px;
+  background: #dba677;
+}
+.editor .grid button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: #fff3d5;
+  border-radius: 4px;
+  touch-action: none;
+  position: relative;
+}
+.editor .grid button.filled {
+  box-shadow:
+    inset 0 -3px #0002,
+    inset 0 2px #fff6;
+}
+.editor .grid .anchor {
+  outline: 3px solid #483729;
+  outline-offset: -3px;
+}
+.editor .grid .anchor::after {
+  content: '';
+  display: block;
+  background: white;
+  width: 20%;
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+}
+.editor .preview {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  background: #dff6e9;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+#sheet .palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+#sheet .palette button {
+  min-height: 30px;
+  min-width: 30px;
+  flex: 1;
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+  box-shadow: inset 0 -3px #0002;
+}
+#sheet .palette button.active {
+  outline: 2px solid #5d361f;
+  outline-offset: 2px;
+}
+#sheet .separate {
+  margin-top: 16px;
+}
+#sheet .alert {
+  color: #9c361c;
+  padding: 6px 0;
+}
+@media (max-width: 740px) {
+  .editor .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .editor .preview {
+    height: 165px;
+  }
+  .editor .grid {
+    max-width: 310px;
+    margin: auto;
+  }
+  #sheet .pad {
+    padding: 10px 12px 18px;
+  }
+  .workshop:not(.inBin) header {
+    gap: 3px;
+    padding-inline: 9px;
+  }
+  body.workshop:not(.inBin) .brand::after {
+    font-size: 17px;
+  }
+  #belt {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+    scrollbar-width: thin;
+  }
+  #belt button {
+    flex: none;
+  }
+  .workshop:not(.inBin) nav {
+    gap: 5px;
+  }
+  .workshop:not(.inBin) nav button {
+    width: 37px;
+    height: 38px;
+  }
+  #sheet .top {
+    padding: 8px 12px;
+  }
+  body:not(.workshop) .medals {
+    display: none;
+  }
+}
+@media (max-width: 378px) {
+  .workshop:not(.inBin) .brand svg {
+    display: none;
+  }
+  body.workshop:not(.inBin) .brand::after {
+    font-size: 14px;
+  }
+}
+body:not(.inBin) #levelLabel::after {
+  content: ' ▾';
+  font-size: 0.8em;
+}
+#sheet form:has(.puzzleGrid) .row {
+  margin: 12px 0;
+  text-align: center;
+}
+#sheet .puzzleGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+#sheet .puzzleGrid button {
+  padding: 4px 0;
+  min-height: 44px;
+}
+#sheet .puzzleGrid [aria-current] {
+  border: 2px solid #9c4729;
+}
+#sheet #levelNumber {
+  width: 100px;
+  font-size: 16px;
+  text-align: center;
+}
+#sheet form:has(.puzzleGrid) p {
+  font-size: 14px;
+  font-weight: 500;
+}
+#sheet form:has(.puzzleGrid) button[type='submit'] {
+  width: 100%;
+  min-height: 44px;
+}
+@media (max-width: 650px) {
+  body.workshop:not(.inBin) .brand,
+  body.unlimited .brand {
+    display: none;
+  }
+  body #levelLabel {
+    position: static;
+    transform: none;
+    margin-right: auto;
+    min-height: 36px;
+  }
+}
+@media (max-width: 365px) {
+  .workshop:not(.inBin) nav button {
+    width: 32px;
+  }
+  body #levelLabel {
+    padding-inline: 4px;
+  }
+}
+
+body.inBin #belt,
+body.inBin footer .studio,
+body.inBin #pauseDlg .studio,
+body.inBin .medals {
+  display: none;
+}
+body.inBin #levelLabel {
+  cursor: default;
+}
+html[lang|='ko'] body.workshop:not(.inBin) .brand::after {
+  content: '샌드박스';
+}
+html[lang|='ko'] .studio {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
