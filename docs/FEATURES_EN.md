@@ -9,3 +9,5 @@ Create connected shapes of up to 100 cells and store up to 40 named presets. Edi
 The trophy list is local to each expansion mode. Locked descriptions and goal counts stay hidden. A full custom board earns no puzzle win. Sandbox includes the creator and restoration events required for the full collection.
 
 See [controls](CONTROLS.md) for keyboard shortcuts, the 1×1 challenge and the separate bin puzzles starting at main level 20.
+
+Inside the bin, tap the level number or use Pause → Choose bin level. Practice levels 1 to 1000 without skipping earned progress. Return to the main board for Settings → Sound → Impact sounds. Natural is the default for Unlimited and Sandbox. Classic restores the upstream mix.

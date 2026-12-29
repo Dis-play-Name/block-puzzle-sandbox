@@ -91,7 +91,18 @@ const { launch, page } = require('./browser.cjs'),
             throw Error('Missing guide ' + (await p.evaluate(() => document.body.innerText.slice(-125))));
           if (await p.evaluate(() => __bp.G.guide?.kind === 'cut')) {
             assert.equal((await snap())[4], 1);
-            await p.act('#cutBtn');
+            // Hint continuously moves the scissors button. Aim at its visible center.
+            const cut = p.locator('#cutBtn');
+            assert((await cut.isVisible()) && (await cut.isEnabled()));
+            const center = await cut.evaluate((button) => {
+              const rect = button.getBoundingClientRect();
+              const x = rect.x + rect.width / 2,
+                y = rect.y + rect.height / 2;
+              if (!button.contains(document.elementFromPoint(x, y))) throw Error('Scissors obscured');
+              return { x, y };
+            });
+            await tap(center);
+            await p.waitForFunction(() => !!__bp.G.cut);
             await p.advance(0.8);
             const [a, z] = await p.evaluate(() => {
               const { G, screenOf, cutPlaneY } = __bp;

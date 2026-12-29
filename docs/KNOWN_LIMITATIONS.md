@@ -9,3 +9,5 @@
 * Small screens require horizontal tool scrolling. Fine drawing and strokes need a pointer. The heavy 500-piece case has a visible build pause and a dense tray. Default limit is 250. Long sessions, GPU memory, context loss, clipping, physical mobile browsers and all possible saves have no exhaustive coverage.
 * Offline records are local, with checksum and fallback. A user controlling storage can edit them. Creator and restoration achievements are pursued in Sandbox. The registry is shared code with separate totals in each mode. A complete collection is possible only in Sandbox.
 * GitHub and itch hosting, authenticated access and official integration remain untested. Keep the preview private.
+
+Practice does not save an unfinished bin board. Leaving the bin resumes normal progression on the next visit. Stages above 200 use upstream transformations. Touch checks use Chrome emulation. Sound balance is subjective and has not been checked on physical phone speakers. The Sandbox board skips the campaign tower film, so use Unlimited to hear the plate land.

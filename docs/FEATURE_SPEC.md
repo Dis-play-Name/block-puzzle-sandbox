@@ -38,3 +38,7 @@ A puzzle counts once per attempt, after a successful placement on a completely o
 | all | Completionist | Earn the other 23 entries. |
 
 For overlapping Phase 2 suggestions the earlier explicit table determines the names and criteria. Reconsideration means undo. Restorations have a separate statistic. No global rarity estimates are displayed.
+
+## Bin practice and sound
+
+Unlimited and Sandbox offer separate main and bin selectors. Entry still requires main level 20 or higher. Bin uses the native puzzle data, cut budget, distinct body counter, hints, transitions and progression. A jump replaces the unfinished bin round. Only solving the next unearned round advances the save. The main board remains parked. The sound preference is local to each mod mode, with the existing pickup retained. Original has neither modification.

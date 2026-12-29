@@ -2,7 +2,17 @@
 
 **검증 요약** · 원작과 첫 판의 모양과 가위 수가 일치했습니다. 무제한과 샌드박스에서 2, 3레벨의 모든 블록을 나누고 4레벨로 넘어갔습니다. 세 모드에서 휴지통 3단계까지 진입했습니다. 모바일은 브라우저 에뮬레이션입니다. 실기기와 외부 배포 환경은 추가 확인이 필요합니다.
 
-## Evidence
+## Preview 2 verification
+
+The focused pass covered 13 distinct scripts. All passed on the final run. Previous performance and stress figures below are historical.
+
+* bin-picker and rescue used desktop Unlimited and emulated touch Sandbox. Selected levels 20, 201, 1000, 2 and 5. Checked cancellation, invalid 1001, restart, resume, upstairs piece IDs, cells and positions, re-entry and the level-specific cut budget. Completed level 1 normally, replayed it through the full transition and compared the earned tile list. Reached level 3 through the level 2 guided cut in all modes. One Original run timed out waiting for the animated hint button to stop. The test now checks visibility, enabled state and hit target before using pointer input at its center.
+* impacts recorded three board contacts and two bin impacts in each mod mode, plus one Unlimited plate. Verified mute, four-voice cap, cleanup, Classic reload and non-silent Web Audio renders. registry checked preference migration and invalid types. The full discard was auditioned using isolated effect renders at measured game event offsets. This excludes music and character vocals. No claim of device-independent loudness or complete mix clipping protection.
+* profiles opened the four builds, site ran on both integrated and fan builds, and compare checked Original against the reference. regional, demo, bin-live, bin-unlock, levels and title covered regional rendering, puzzle play, bin access and navigation.
+
+Run tests/bin-picker.cjs and tests/impacts.cjs with WORKSHOP_URL as described below.
+
+## Preview 1 evidence
 
 The release pass covered 26 distinct mod test scripts including a benchmark and a coarse stress run. All returned success in their final scoped runs. Separate upstream data checker passed 200 layouts and 1,572 valid hints. These are script counts, not a promise that every scenario is covered. Chrome 159.0.8154.113 on Windows, Node 24.14.1, Playwright Core 1.66.1. Desktop 1200×800, touch emulation 390×844 including DPR 2, regional landscape 844×390. The initial integrated candidate and the corrected regional build were both used. The demo video is a silent screen recording of the standard edition on the first candidate, accelerated with the native game clock. UI actions and actual board placements caused the unlocks.
 

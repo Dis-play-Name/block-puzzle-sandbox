@@ -18,3 +18,7 @@ Credit 혐규 (Hyeomgyu), aaffffffffff123-lang, [Block Puzzle](https://aafffffff
 ## Proposed permission for new contributions only
 
 **Unsigned draft. No grant is in effect.** Subject to the owner's separate written approval, the author of the Workshop additions would allow Hyeomgyu to review, modify and incorporate specifically agreed contributions in the original game, retaining attribution. Decide the selected commits, distribution scope, commercial use and credit before signing. Existing ownership and third-party terms remain unchanged.
+
+## New sound effects
+
+The nine processed PCM effects were made for Workshop from original Sound generations. The lid mechanism uses Web Audio. No sound file, artwork or source from the [Sunvalley24 desktop project](https://github.com/Sunvalley24/block-puzzle-torture-desktop) is included as a contribution from that port. Its public listing served as a reference. The upstream game and embedded notices retain their existing attribution.

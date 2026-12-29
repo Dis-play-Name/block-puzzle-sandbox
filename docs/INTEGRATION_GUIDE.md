@@ -1,6 +1,6 @@
 # Selective integration
 
-**비공개 검토용 제안입니다.** 원작 파일은 reference 폴더에 그대로 두었습니다. 검토용 저장소의 upstream 브랜치와 main 브랜치를 비교하세요. 원작만 수정하는 패치는 없습니다. 무제한만 시험하려면 unlimited-only 브랜치에서 아래 빌드 명령의 마지막 인수를 unlimited로 지정하세요. 원작과 합칠지는 플레이 후 결정하실 수 있습니다. 기존 서비스에 적용하기 전에는 지역 정책과 저장 키를 별도로 검토해 주세요.
+**비공개 검토용 제안입니다.** 원작 파일은 reference 폴더에 그대로 두었습니다. 검토용 저장소의 upstream 브랜치와 main 브랜치를 비교하세요. 원작만 수정하는 패치는 없습니다. 최신 무제한만 시험하려면 main 브랜치에서 아래 빌드 명령의 마지막 인수를 unlimited로 지정하세요. 원작과 합칠지는 플레이 후 결정하실 수 있습니다. 기존 서비스에 적용하기 전에는 지역 정책과 저장 키를 별도로 검토해 주세요.
 
 ### Play and inspect
 
@@ -34,6 +34,11 @@ The private review repository presents a curated sequence and omits the owner's 
 | 7 | cd572ec · Creator | Adds the final file needed by Sandbox |
 | 8 | e075a7b · Browser tests | Full profiles |
 | 9 | Documentation and issue templates | Optional |
+| 10 to 12 | eacc792, 1f52300, eea1ea8 · Impact audio and checks | Main builder, UI and records |
+| 13 | adfcaa5 · Bin practice | Separate bin patch, UI and builder |
+| 14 | Preview 2 verification and documentation | Updated rescue test and guides |
+
+For the current Unlimited build use main with the unlimited profile. The historical unlimited-only branch and six-commit rehearsal below predate the new sounds and bin selector.
 
 The first six together support Original and Unlimited. The achievement module runs without Sandbox. The creator calls the existing spawn path, which emits awards through records. Completely removing records would require splitting the persistence and award functions or supplying an adapter. Intermediate source commits are for review. Only the documented profiles are launch targets.
 

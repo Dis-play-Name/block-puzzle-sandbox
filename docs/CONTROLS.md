@@ -42,8 +42,14 @@ Escape cancels the active selection, aiming or queued cuts first. A seam already
 
 Choose main level 20 or higher. With no piece selected and no cut running, tap the metal lid or the first-visit Into the bin prompt. The bin starts at its own Level 1. Place as many distinct characters as the counter requires while filling the unbroken squares. Use Hint for the original route. Bin Level 1 has no scissors. Level 2 grants one cut. Sandbox tools and unlimited cuts apply to the main board.
 
-Pause and choose Go back up to return to the main puzzle. After the first visit, Pause also offers Go down into the bin on eligible main levels. Finished bin rounds are saved separately per mode. To discard a leftover on a full Sandbox board, select it before tapping the lid or drag it onto the bin.
+In Unlimited and Sandbox, tap the level number inside the bin or open Pause → Choose bin level. Choose a tile or type a number from 1 to 1000. Press Play level to replace the unfinished round. Cancel keeps it. Other levels are practice. Resume level takes you to your saved round. Finishing that round earns the next tile.
+
+Pause and choose Back to the original world to return to the main puzzle. After the first visit, Pause also offers Go down into the bin on eligible main levels. Finished bin rounds are saved separately per mode. To discard a leftover on a full Sandbox board, select it before tapping the lid or drag it onto the bin.
 
 ## Return to the title screen
 
 In Sandbox or Unlimited, open Pause and choose Title screen. Confirm to reload the title menu or cancel to stay paused. Sandbox keeps the last saved board and clears undo history and queued cuts. Unlimited restarts the saved level. Leaving the bin this way keeps completed rounds and returns to the main title. Reenter the bin to restart the unfinished round.
+
+## Impact sounds
+
+Open Pause → Settings → Sound on the main board. Natural uses a wooden tap for board placement, a hollow metal impact for discards and a heavier contact for the plate during the Unlimited transition. Pick up the same piece to compare pickup and placement. Choose Classic for the original mix. Each mode remembers your choice.

@@ -4,11 +4,13 @@
 
 압축을 풀고 **playable → index.html**을 Chrome에서 여세요. 시작하면 원작 퍼즐을 그대로 즐길 수 있어요. 자유롭게 잘라 보고 싶다면 **무제한**이나 **샌드박스**를 선택하세요. 설치나 로그인이 필요 없어요. [시작 안내](docs/START_HERE_KO.md) · [기능과 조작법](docs/FEATURES_KO.md)
 
-**Unofficial fan mod · Private preview 0.4.0-preview.1**
+**Unofficial fan mod · Private preview 0.4.0-preview.2**
 
 Extract the developer kit and open **playable → index.html** in Chrome. Start plays the original campaign. Choose Unlimited or Sandbox to experiment. [Quick start](docs/START_HERE_EN.md) · [Features](docs/FEATURES_EN.md) · [Controls](docs/CONTROLS.md)
 
 Source checkout only? Run `node build.cjs reference playable integrated` then open `playable/index.html`. For reliable saves run `node preview.cjs playable` and use [the local preview](http://127.0.0.1:41713/). Use an empty output directory.
+
+Choose main level 20 in Sandbox or Unlimited. Enter the bin with empty hands, then tap its level number or use **Pause → Choose bin level**. On the main board, **Settings → Sound → Impact sounds** switches between Natural and Classic.
 
 ### Review
 

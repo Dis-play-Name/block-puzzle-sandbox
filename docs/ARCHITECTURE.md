@@ -34,3 +34,9 @@ UTF-8 JSON, version 1, maximum input 32 KiB. Up to 40 local presets. Name contai
 ## Rarity
 
 The registry uses stable IDs. A future optional read-only provider could return aggregated unlocked and eligible counts keyed by these IDs with a measurement date. There is no provider, upload or global percentage in this release.
+
+## Practice and impact playback
+
+bin-patch.cjs modifies the separately loaded bin script in the two mod modes. The selector is guarded by canChooseRound. restartRescue fades out, nextRound rebuilds the mold and cast, and the native arrival restores input. The saved frontier is nextBinLevel(), derived from TILES.list.length. A practice win goes through the kiln with a transient tile. It cannot append to the list or set the film flag. The tile's private texture and top material are disposed on return. Shared geometry stays cached. The following round is checked against the frontier again. The native generator supplies transformed puzzles past 200.
+
+patch.cjs checks and embeds nine short mono PCM files at 24 kHz. src/impacts.js decodes on demand per Web Audio context. Each bank avoids immediate sample repeats. Piece size affects pitch and level. At most four sampled impacts can overlap. This limit excludes native voices and synthesized mechanics. The game owns the audio graph. Bin puzzle play retains upstream sounds. Loading an older v1 record verifies its checksum before defaulting the missing natural setting to true.
