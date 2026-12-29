@@ -25,9 +25,30 @@ function workshopImpacts(samples) {
     for (const source of voices) source.stop();
     voices.clear();
   }
+  const natural = () => !G.rescue && window.lab?.cfg.natural;
+  function motor(open) {
+    if (!natural()) return false;
+    if (!ready()) return true;
+    const t = now(),
+      opt = { pan: 0.18, wet: 0.02 };
+    noise(t, 0.012, 0.042, 0.071, 'bandpass', 1800, 860, 1.5, opt);
+    noise(
+      t + 0.008,
+      0.047,
+      open ? 0.29 : 0.23,
+      0.058,
+      'bandpass',
+      open ? 540 : 950,
+      open ? 1120 : 440,
+      2.7,
+      opt,
+    );
+    tone('triangle', open ? 164 : 224, open ? 216 : 151, t, 0.028, open ? 0.28 : 0.21, 0.012, opt);
+    return true;
+  }
   function play(kind, piece) {
     const plate = kind === 'plate';
-    if ((!piece && !plate) || G.rescue || !window.lab?.cfg.natural) return false;
+    if ((!piece && !plate) || !natural()) return false;
     if (!ready() || voices.size >= 4) return true;
     const mass = plate ? 1 : Math.min(1, Math.log2(Math.max(1, piece.cells.length)) / 3.5);
     const pan = panOf(piece) * 0.42;
@@ -53,5 +74,5 @@ function workshopImpacts(samples) {
     source.start();
     return true;
   }
-  return { play, stop };
+  return { play, stop, natural, motor };
 }

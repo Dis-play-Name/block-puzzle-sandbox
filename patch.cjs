@@ -44,6 +44,9 @@ module.exports = (html, mode) => {
   after(9099, "if(impacts.play('wood',p))return;");
   edit(5877, 'SND.whoosh()', 'SND.whoosh(p)');
   edit(5912, 'SND.thud()', 'SND.thud(p)');
+  edit(9111, '0.03, { lp:', 'impacts.natural()?0.013:0.03, { lp:');
+  edit(9112, 'motor(open) {', 'motor(open) { if(impacts.motor(open))return;');
+  edit(9124, '0.4, g * i', 'impacts.natural()?0.086:0.4, g * i * (impacts.natural()?0.35:1)');
   edit(9126, 'whoosh() {', "whoosh(p) { if(impacts.play('air',p))return;");
   edit(9127, 'thud() {', "thud(p) { if(impacts.play('bin',p))return;");
   after(9064, 'if(!on)impacts.stop();');
