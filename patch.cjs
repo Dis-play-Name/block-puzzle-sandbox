@@ -11,6 +11,43 @@ module.exports = (html, mode) => {
   };
   const after = (n, s) => (lines[index(n)] += '\n' + s);
   const file = (f) => fs.readFileSync(path.join(__dirname, 'src', f), 'utf8').replaceAll('\r\n', '\n');
+  const bank = {};
+  for (const [kind, count] of [
+    ['wood', 4],
+    ['bin', 3],
+    ['plate', 2],
+  ]) {
+    bank[kind] = Array.from({ length: count }, (_, i) => {
+      const name = kind + (i + 1) + '.wav';
+      const wav = fs.readFileSync(path.join(__dirname, 'src', 'audio', name));
+      if (
+        wav.toString('ascii', 0, 4) !== 'RIFF' ||
+        wav.toString('ascii', 8, 16) !== 'WAVEfmt ' ||
+        wav.readUInt32LE(16) !== 16 ||
+        wav.readUInt16LE(20) !== 1 ||
+        wav.readUInt16LE(22) !== 1 ||
+        wav.readUInt32LE(24) !== 24000 ||
+        wav.readUInt16LE(34) !== 16 ||
+        wav.toString('ascii', 36, 40) !== 'data' ||
+        wav.readUInt32LE(40) !== wav.length - 44 ||
+        wav.length <= 44 ||
+        wav.length % 2 ||
+        wav.length > 48044
+      )
+        throw Error('Expected short mono PCM at 24 kHz in ' + name);
+      return wav.subarray(44).toString('base64');
+    });
+  }
+  after(8465, file('impacts.js') + '\nconst impacts = workshopImpacts(' + JSON.stringify(bank) + ');');
+  after(9054, "stopImpacts: impacts.stop, plate(){ if(!impacts.play('plate'))api.thud(); },");
+  edit(6182, 'SND.thud && SND.thud()', 'SND.plate()');
+  after(9099, "if(impacts.play('wood',p))return;");
+  edit(5877, 'SND.whoosh()', 'SND.whoosh(p)');
+  edit(5912, 'SND.thud()', 'SND.thud(p)');
+  edit(9126, 'whoosh() {', "whoosh(p) { if(impacts.play('air',p))return;");
+  edit(9127, 'thud() {', "thud(p) { if(impacts.play('bin',p))return;");
+  after(9064, 'if(!on)impacts.stop();');
+  edit(8413, 'function suspendAudio() {', 'function suspendAudio() { impacts.stop();');
   edit(863, '<div id="levelLabel">', '<button type="button" id="levelLabel" aria-haspopup="dialog">');
   edit(863, '</div>', '</button>');
   after(10451, 'lab.worldChanged(wasInBin);');

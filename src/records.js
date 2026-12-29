@@ -48,6 +48,7 @@ const defaults = {
   seed: 42,
   size: 5,
   tray: 12,
+  natural: true,
   notify: true,
   chime: false,
 };
@@ -90,6 +91,7 @@ function checkPreset(v) {
 }
 function checkRecord(a) {
   ok(a?.v === 1 && int(a.serial, 0, 1e9));
+  if (!Object.hasOwn(a.settings, 'natural')) a.settings.natural = true;
   for (const [k, v] of Object.entries(defaults)) {
     const t = a.settings[k];
     if (typeof v === 'boolean') ok(typeof t === 'boolean');

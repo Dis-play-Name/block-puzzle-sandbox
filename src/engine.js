@@ -49,7 +49,7 @@ function finishDiscard() {
   board.items = board.items.filter((t) => t.id !== p.record.id);
   board.roots = board.roots.filter((r) => board.items.some((t) => t.root === r.id));
   binKick(0.035);
-  SND.thud?.();
+  SND.thud?.(p);
   sync();
   persist();
   if (clearedTray() && cfg.progress) advanceAt = G.time + 1.3;
@@ -83,6 +83,7 @@ function newBoard(round = 1) {
   return b;
 }
 function startRun() {
+  SND.stopImpacts();
   run = newRun(board.roots.map((r) => ({ cells: r.d.c, id: r.id })));
   undoStack = [];
   redoStack = [];
@@ -420,6 +421,7 @@ Object.assign(api, {
     }
   },
   level() {
+    if (!G.rescue) SND.stopImpacts();
     if (!sandbox && !G.rescue) run = newRun(G.pieces);
   },
   begin() {

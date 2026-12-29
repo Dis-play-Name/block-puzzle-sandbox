@@ -291,7 +291,7 @@ function settings() {
     );
     cap.disabled = !available();
     toggle(p, 'cleanup', 'Clear puddles after cuts');
-    rangeSetting('volume', 'Volume', 1, volume);
+
     const sizes = G.pieces.map((p) => p.cells.length);
     group('Statistics');
     for (const [s, v] of Object.entries({
@@ -306,6 +306,19 @@ function settings() {
     }))
       el('b', field(p, s), v);
   }
+  group('Sound');
+  if (sandbox) rangeSetting('volume', 'Volume', 1, volume);
+  select(
+    field(p, 'Impact sounds'),
+    ['Natural', 'Classic'],
+    cfg.natural ? 'Natural' : 'Classic',
+    (v) => {
+      cfg.natural = v === 'Natural';
+      SND.stopImpacts();
+      save();
+    },
+    'Impact sounds',
+  );
   group('Achievements');
   toggle(p, 'notify', 'Show notifications');
   toggle(p, 'chime', 'Play unlock sound');
