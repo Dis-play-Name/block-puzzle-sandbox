@@ -162,6 +162,19 @@ const { launch, page } = require('./browser.cjs'),
         await p.advance(42);
         console.log('next', await snap());
         assert.equal((await snap())[2], 2);
+        if (port !== 41710) {
+          const tiles = () => p.evaluate(() => JSON.stringify(__bp.rescue.TILES.list));
+          const earned = await tiles();
+          await choose(1);
+          assert.deepEqual(await snap(), [20, 'play', 1, 'play', 0, 0]);
+          for (let i = 0; i < 12 && (await snap())[3] === 'play'; i++) await place();
+          assert.notEqual((await snap())[3], 'play');
+          await p.advance(42);
+          assert.deepEqual(await snap(), [20, 'play', 2, 'play', 1, 0]);
+          assert.equal(await tiles(), earned);
+          assert.equal(await p.evaluate(() => __bp.G.rescue.practice), false);
+          console.log('Practice replay and tile protection', port);
+        }
         await p.act('#pauseBtn');
         await p.act('#upBtn');
         await p.advance(5);

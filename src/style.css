@@ -367,7 +367,7 @@ body.workshop:not(.inBin) .tools {
     font-size: 14px;
   }
 }
-body:not(.inBin) #levelLabel::after {
+body #levelLabel::after {
   content: ' ▾';
   font-size: 0.8em;
 }
@@ -427,8 +427,45 @@ body.inBin #pauseDlg .studio,
 body.inBin .medals {
   display: none;
 }
-body.inBin #levelLabel {
-  cursor: default;
+#sheet.binPicker {
+  color: #37432e;
+  border-color: #acb397;
+  background: #f5f5e9;
+  box-shadow:
+    0 5px #969e7a,
+    0 14px 35px #1d251c3d;
+}
+#sheet.binPicker::backdrop {
+  background: #22271d73;
+  backdrop-filter: blur(3px);
+}
+#sheet.binPicker .top {
+  background: #e9ebdb;
+}
+#sheet.binPicker :is(.field, .top) {
+  border-color: #d0d5c1;
+}
+#sheet.binPicker :is(button, input) {
+  color: #38452e;
+  border-color: #bcc2ac;
+  box-shadow: 0 2px #c5cab6;
+}
+#sheet.binPicker :is(button:hover, [aria-current]) {
+  border-color: #4b5c2c;
+}
+#sheet.binPicker :is(.hot, [aria-pressed='true']) {
+  color: white;
+  background: #647438;
+  border-color: #53612c;
+  box-shadow: 0 2px #3f4e25;
+}
+#sheet #resumeBin {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 44px;
+}
+body:not(.inBin) #binPickerBtn {
+  display: none !important;
 }
 html[lang|='ko'] body.workshop:not(.inBin) .brand::after {
   content: '샌드박스';

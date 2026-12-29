@@ -79,7 +79,8 @@ for (const [i, mode] of modes.entries()) {
     side = replace(side, 'if (loading || !ctx || !on || Date.now()<retry) return;', 'return;');
   }
   write(routes[i], isolate(html));
-  write(bin, isolate(assets['bin.js'].toString()));
+  const rounds = assets['bin.js'].toString();
+  write(bin, isolate(mode === 'Original' ? rounds : require('./bin-patch.cjs')(rounds)));
   write(world, isolate(side));
 }
 write(

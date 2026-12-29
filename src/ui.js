@@ -133,13 +133,16 @@ function modes() {
 const levelLimit = 1000;
 function chooseLevel() {
   const title = G.mode === 'title';
+  const bin = G.rescue;
   ok(
-    !G.rescue &&
-      (title || available() || (!sandbox && G.mode === 'dispose' && !G.dropping && !G.hold && !G.cut)),
+    bin
+      ? binStage.canChooseRound()
+      : title || available() || (!sandbox && G.mode === 'dispose' && !G.dropping && !G.hold && !G.cut),
     'Finish the current action first',
   );
-  const current = G.level;
-  const p = sheet('Choose level');
+  const current = bin ? bin.T : G.level;
+  const saved = bin && binStage.nextBinLevel();
+  const p = sheet(bin ? 'Choose bin level' : 'Choose level', bin ? 'binPicker' : '');
   modal.querySelector('.top button').textContent = tr('Cancel');
   const form = el('form', p);
   const input = el('input', field(form, 'Level'));
@@ -162,14 +165,25 @@ function chooseLevel() {
   const warning = el('p', form);
   const start = el('button', form, 'Play level', 'hot');
   start.type = 'submit';
+  function openRound(n) {
+    ok(G.rescue === bin && binStage.canChooseRound(), 'Finish the current action first');
+    closeSheet();
+    resumeGame();
+    binStage.chooseRound(n);
+  }
+  if (bin && saved !== current)
+    button(form, 'Resume level ' + saved, () => openRound(saved)).id = 'resumeBin';
   let first;
   function highlight() {
     const n = input.valueAsNumber;
     for (const b of grid.children) b.setAttribute('aria-pressed', String(+b.dataset.level === n));
     start.disabled = !input.validity.valid || n === current;
     start.textContent = tr(start.disabled ? 'Play level' : 'Play level ' + n);
-    warning.textContent =
-      title && !data.board && current === 1
+    warning.textContent = bin
+      ? n === saved
+        ? ''
+        : tr('Practice leaves your saved bin level unchanged.')
+      : title && !data.board && current === 1
         ? ''
         : tr('Switching replaces the current board and its undo history.');
   }
@@ -197,7 +211,8 @@ function chooseLevel() {
     const n = input.valueAsNumber;
     if (!int(n, 1, levelLimit) || n === current) return;
     try {
-      if (sandbox) {
+      if (bin) openRound(n);
+      else if (sandbox) {
         if (title) {
           const fresh = newBoard(n);
           ok(fresh.items.length <= cfg.max, 'Raise the character limit');
@@ -600,7 +615,10 @@ function mount() {
   const home = button(null, 'Title screen', returnToTitle);
   home.id = 'titleScreenBtn';
   home.className = 'secondary';
-  $('#restartBtn').after(home);
+  const binPicker = button(null, 'Choose bin level', chooseLevel);
+  binPicker.id = 'binPickerBtn';
+  binPicker.className = 'secondary';
+  $('#restartBtn').after(binPicker, home);
   const pause = el('div', $('#pauseDlg .card'), undefined, 'studio'),
     actions = row(pause);
   button(actions, 'Settings', settings);
@@ -779,8 +797,7 @@ Object.assign(api, {
   },
   worldChanged(inside) {
     const label = $('#levelLabel');
-    label.disabled = inside;
-    label.title = inside ? '' : tr('Choose level');
+    label.title = tr(inside ? 'Choose bin level' : 'Choose level');
     if (inside) {
       multi = false;
       batch.clear();

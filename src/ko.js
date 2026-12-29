@@ -10,6 +10,8 @@ const korean = {
   'Each mode has its own save. Original opens the upstream game.':
     '모드별로 따로 저장됩니다. 원작을 선택하면 원래 게임이 열립니다.',
   'Finish the current action first': '진행 중인 동작을 먼저 마쳐 주세요.',
+  'Choose bin level': '쓰레기통 레벨 선택',
+  'Practice leaves your saved bin level unchanged.': '연습해도 저장된 쓰레기통 레벨은 바뀌지 않아요.',
   'Choose level': '레벨 선택',
   Cancel: '취소',
   Level: '레벨',
@@ -292,6 +294,7 @@ function tr(s) {
   if (Object.hasOwn(korean, s)) return korean[s];
   return s
     .replace(/^Level (\d+)$/, '레벨 $1')
+    .replace(/^Resume level (\d+)$/, '레벨 $1 이어하기')
     .replace(/^Play level (\d+)$/, '레벨 $1 시작')
     .replace(/^Selected (\d+)$/, '$1개 선택')
     .replace(/^(\d+) to (\d+)$/, '$1~$2')
@@ -313,11 +316,13 @@ function caption(e, text) {
   e.textContent = tr(text);
 }
 function languageChanged() {
-  for (const e of document.querySelectorAll('.studio button, small.studio, #titleScreenBtn')) {
+  for (const e of document.querySelectorAll(
+    '.studio button, small.studio, #titleScreenBtn, #binPickerBtn',
+  )) {
     if (sourceLabels.has(e)) caption(e, sourceLabels.get(e));
   }
   const label = $('#levelLabel');
-  if (!G.rescue) label.title = tr('Choose level');
+  label.title = tr(G.rescue ? 'Choose bin level' : 'Choose level');
   const medal = $('.medals');
   if (medal) medal.setAttribute('aria-label', (medal.title = tr('Achievements')));
   document.title = (isKo() ? '블록 퍼즐' : 'Block Puzzle') + ' · ' + tr(sandbox ? 'Sandbox' : 'Unlimited');
