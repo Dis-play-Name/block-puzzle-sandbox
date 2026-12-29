@@ -113,6 +113,8 @@ const assert = require('node:assert/strict');
       await p.act('#pauseDlg button:text-is("Settings")');
       const field = 'select[aria-label="Impact sounds"]';
       assert.equal(await p.inputValue(field), 'Natural');
+      await p.locator(field).scrollIntoViewIfNeeded();
+      await p.shot('impact-settings-' + port);
       await p.selectOption(field, 'Classic');
       await p.reload();
       await p.waitForFunction(() => !!window.__bp);
@@ -133,6 +135,15 @@ const assert = require('node:assert/strict');
             if (err) throw Error(err);
             result.push([kind, peak, rms, len]);
           }
+        }
+        for (const [kind, arg] of [
+          ['motor', true],
+          ['motor', false],
+          ['sensor', null],
+          ['lidShut', 0.7],
+        ]) {
+          const { err, peak, len } = await __bp.SND._offline(kind, arg, 0.8);
+          if (err || peak <= 0 || peak >= 0.99 || len <= 0.02) throw Error(kind + ' ' + [err, peak, len]);
         }
         return result;
       });

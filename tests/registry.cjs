@@ -43,6 +43,11 @@ for (const a of registry.slice(0, -1)) {
 assert(data.dates.all);
 save();
 assert.deepEqual(make().data, data);
+const legacy = structuredClone(data);
+delete legacy.settings.natural;
+assert.equal(checkRecord(legacy).settings.natural, true);
+legacy.settings.natural = 'true';
+assert.throws(() => checkRecord(legacy));
 const bad = structuredClone(data);
 bad.progress.all = 0;
 assert.throws(() => checkRecord(bad));
