@@ -1,28 +1,32 @@
 # Block Puzzle Workshop
 
-**비공식 팬 모드 · 비공개 테스트**
+An unofficial mod of [Block Puzzle](https://aaffffffffff123-lang.github.io/block-puzzle/) by 혐규 (Hyeomgyu). Cut pieces down to a single square, build your own characters, or play the original puzzles.
 
-압축을 풀고 **playable → index.html**을 Chrome에서 여세요. 시작하면 원작 퍼즐을 그대로 즐길 수 있어요. 자유롭게 잘라 보고 싶다면 **무제한**이나 **샌드박스**를 선택하세요. 설치나 로그인이 필요 없어요. [시작 안내](docs/START_HERE_KO.md) · [기능과 조작법](docs/FEATURES_KO.md)
+**[Download the Play ZIP](https://github.com/Dis-play-Name/block-puzzle-sandbox/releases/download/v0.4.0-preview.2/Workshop-0.4.0-preview.2-Play.zip)** · [Controls](docs/CONTROLS.md) · [한국어 조작법](docs/FEATURES_KO.md) · [All releases](https://github.com/Dis-play-Name/block-puzzle-sandbox/releases)
 
-**Unofficial fan mod · Private preview 0.4.0-preview.2**
+Extract the ZIP and open `index.html` in Chrome. Each mode has its own save.
 
-Extract the developer kit and open **playable → index.html** in Chrome. Start plays the original campaign. Choose Unlimited or Sandbox to experiment. [Quick start](docs/START_HERE_EN.md) · [Features](docs/FEATURES_EN.md) · [Controls](docs/CONTROLS.md)
+| Mode | How it plays |
+| --- | --- |
+| Original | Start the campaign with its usual scissors limit. |
+| Unlimited | Replay the campaign with unlimited cuts, including pieces you’ve already cut. |
+| Sandbox | Draw characters, split or glue pieces, and change the board size. The board stays open when full. |
 
-Source checkout only? Run `node build.cjs reference playable integrated` then open `playable/index.html`. For reliable saves run `node preview.cjs playable` and use [the local preview](http://127.0.0.1:41713/). Use an empty output directory.
+The bin opens at level 20. Enter with empty hands, then tap the level number inside to practice a bin puzzle.
 
-Choose main level 20 in Sandbox or Unlimited. Enter the bin with empty hands, then tap its level number or use **Pause → Choose bin level**. On the main board, **Settings → Sound → Impact sounds** switches between Natural and Classic.
+## 한국어
 
-### Review
+혐규님의 블록 퍼즐을 바탕으로 만든 비공식 팬 모드입니다. 위의 **Play ZIP**을 받아 압축을 풀고 Chrome에서 `index.html`을 여세요. **무제한**에서는 한 칸이 될 때까지 블록을 자를 수 있고, **샌드박스**에서는 캐릭터를 직접 만들 수 있습니다.
 
-| 관심 분야 · Topic | 코드 · Source |
-|---|---|
-| 원작과 변경 지점 · Source and hooks | [Pinned files](upstream.json) · [Hooks](patch.cjs) · [Build](build.cjs) |
-| 자르기 · Cutting | [Validation](src/core.js) · [Fragment model](src/model.js) |
-| 샌드박스 · Board and history | [Engine](src/engine.js) |
-| 캐릭터 · Character design | [Editor](src/editor.js) · [Animation](src/actors.js) |
-| 업적 · Achievements | [Rules and records](src/records.js) · [UI](src/ui.js) |
-| 한국어 · Localization | [Korean](src/ko.js) · [Title](src/entry.js) |
+## Build from source
 
-[Tests](docs/TEST_RESULTS.md) · [Fixes](docs/BUG_FIXES.md) · [Integration](docs/INTEGRATION_GUIDE.md) · [Limits](docs/KNOWN_LIMITATIONS.md) · [Rights](docs/LICENSE_REVIEW.md)
+With Node.js 24, run these commands from the repository root. The output folder must be empty or new.
 
-[Block Puzzle](https://aaffffffffff123-lang.github.io/block-puzzle/) by 혐규 (Hyeomgyu). [Original project](https://github.com/aaffffffffff123-lang/block-puzzle). 공식 통합 여부는 정해지지 않았습니다. Feedback is welcome through the private issue templates. Please keep the preview private.
+```sh
+node build.cjs reference playable integrated
+node preview.cjs playable
+```
+
+Open [localhost](http://127.0.0.1:41713/). Use the same browser and address to keep your saves.
+
+[Architecture](docs/ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md) · [Known issues](docs/KNOWN_LIMITATIONS.md) · [Credits and permissions](docs/LICENSE_REVIEW.md)

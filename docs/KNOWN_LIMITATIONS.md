@@ -1,13 +1,9 @@
-# Limits for private review
+# Known issues
 
-* 한국판은 원작의 그림체를 유지합니다. 얼굴마다 그림 하나를 사용해 눈과 입을 따로 바꿀 수 없습니다. 한국어 문구는 원어민 검토가 필요합니다. 유토피아 배경 음악 두 파일은 제외했습니다. 실제 휴대전화, Safari, 외부 호스팅과 모든 엔딩은 검증하지 않았습니다.
-* The two optional Utopia recordings are absent. No substitute plays. Main-board procedural effects and embedded samples remain. The Arcade link is an intentional online exit. Offline play of every world has not been certified.
-* The standalone edition uses local Seoul time zone or a cached KR hint to select the hand-drawn renderer. It makes no country lookup. It cannot reproduce the host's IP policy or banners. Before hosting agree with the developer on regional presentation and access. Korean UI can be selected independently.
-* A regional face is one native drawing per group, at its first anchor. Expression, fine offsets and individual facial details remain standard-edition features. Custom groups can overlap at shared positions. A cut in Original inheritance intentionally follows upstream behavior. Extreme scale, limb angles and torn surfaces still merit visual review.
-* Static editions have their own saves. They do not migrate the legacy three-port patcher or public campaign saves. Keep using the same URL and profile. Local files and third-party iframes may restrict storage. Use the included loopback server for reliable persistence. Do not use multiple writable tabs for the same mode. Undo stacks and unfinished queues are temporary.
-* Hints may be inconclusive after recursive cuts. The original solver assumes finite seams. Main-board selection runs to level 1000. Bin and Utopia have independent rules. On a full board select a spare before tapping the lid.
-* Small screens require horizontal tool scrolling. Fine drawing and strokes need a pointer. The heavy 500-piece case has a visible build pause and a dense tray. Default limit is 250. Long sessions, GPU memory, context loss, clipping, physical mobile browsers and all possible saves have no exhaustive coverage.
-* Offline records are local, with checksum and fallback. A user controlling storage can edit them. Creator and restoration achievements are pursued in Sandbox. The registry is shared code with separate totals in each mode. A complete collection is possible only in Sandbox.
-* GitHub and itch hosting, authenticated access and official integration remain untested. Keep the preview private.
-
-Practice does not save an unfinished bin board. Leaving the bin resumes normal progression on the next visit. Stages above 200 use upstream transformations. Touch checks use Chrome emulation. Sound balance is subjective and has not been checked on physical phone speakers. The Sandbox board skips the campaign tower film, so use Unlimited to hear the plate land.
+- Saves belong to the browser, address and mode. Local files and embedded pages can restrict storage. Use the local server for persistent saves and avoid editing the same mode in multiple tabs.
+- Hints can fail after repeated cuts. The original solver assumes a limited number of cuts.
+- The hand-drawn face moves as a single image. Individual eye and mouth controls require the standard renderer. The renderer depends on the Seoul time zone or a cached region setting. Changing the interface language alone does not switch it.
+- Large boards can pause while pieces load. The default limit is 250 characters. At 500, the tray gets crowded and memory use rises.
+- Bin practice saves completed campaign rounds only. Puzzles above 200 reuse transformed layouts.
+- The two optional Utopia recordings are absent. The Arcade link opens an external site.
+- Mobile tests used browser emulation. Physical phones, Safari and every ending have not been tested.

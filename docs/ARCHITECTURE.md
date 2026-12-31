@@ -1,8 +1,6 @@
 # Architecture
 
-The release build uses build.cjs and namespaced keys for each profile and mode on one origin. The static Original page loads the native game, offline region choice and two opt-in title choices. The shared language preference is intentional. See [integration](INTEGRATION_GUIDE.md). The following engineering notes also describe the older local server.
-
-The historical patcher in the working repository reads only a fixed manifest from a separate source directory. It checks Git blob IDs before serving. These identify versions, not trustworthiness. Only use a trusted checkout. Three loopback ports separate storage and subdocuments. patch.cjs inserts mode-specific hooks at known source lines. A mismatch stops startup. Original bypasses injection. No service worker, account, network API, remote icon or tracking code was added.
+The [builder](../build.cjs) checks the reference files against [upstream.json](../upstream.json). It generates separate pages for each mode. Save keys include the build profile and mode. The language preference is shared. Original bypasses the gameplay patches.
 
 ## Mutation boundary
 
@@ -30,10 +28,6 @@ UTF-8 JSON, version 1, maximum input 32 KiB. Up to 40 local presets. Name contai
 ~~~json
 {"v":1,"name":"Pebble","body":{"c":[[0,0]],"color":"#1dbfae","mood":"auto","features":[]}}
 ~~~
-
-## Rarity
-
-The registry uses stable IDs. A future optional read-only provider could return aggregated unlocked and eligible counts keyed by these IDs with a measurement date. There is no provider, upload or global percentage in this release.
 
 ## Practice and impact playback
 

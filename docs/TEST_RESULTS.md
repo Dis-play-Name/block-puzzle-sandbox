@@ -1,4 +1,4 @@
-# Private preview verification
+# Test results
 
 **검증 요약** · 원작과 첫 판의 모양과 가위 수가 일치했습니다. 무제한과 샌드박스에서 2, 3레벨의 모든 블록을 나누고 4레벨로 넘어갔습니다. 세 모드에서 휴지통 3단계까지 진입했습니다. 모바일은 브라우저 에뮬레이션입니다. 실기기와 외부 배포 환경은 추가 확인이 필요합니다.
 
@@ -14,7 +14,7 @@ Run tests/bin-picker.cjs and tests/impacts.cjs with WORKSHOP_URL as described be
 
 ## Preview 1 evidence
 
-The release pass covered 26 distinct mod test scripts including a benchmark and a coarse stress run. All returned success in their final scoped runs. Separate upstream data checker passed 200 layouts and 1,572 valid hints. These are script counts, not a promise that every scenario is covered. Chrome 159.0.8154.113 on Windows, Node 24.14.1, Playwright Core 1.66.1. Desktop 1200×800, touch emulation 390×844 including DPR 2, regional landscape 844×390. The initial integrated candidate and the corrected regional build were both used. The demo video is a silent screen recording of the standard edition on the first candidate, accelerated with the native game clock. UI actions and actual board placements caused the unlocks.
+All 26 scripts passed on their final runs. The upstream checker also verified 200 layouts and 1,572 hints. Tests used Chrome 159 on Windows, Node 24.14.1 and Playwright Core 1.66.1. Viewports were 1200×800 on desktop, 390×844 for touch and 844×390 for landscape.
 
 | Feature | Status | Evidence |
 |---|---|---|
@@ -32,7 +32,6 @@ The release pass covered 26 distinct mod test scripts including a benchmark and 
 | Browser coverage | Partial | Matching Playwright drivers started all three boards in Firefox 159 and WebKit 27.2. Chromium received full coverage. No physical devices or Safari certification. |
 | Audio, visuals and resource lifetime | Partial | Meter on gesture runs observed 47 simultaneous source nodes on desktop and 46 on touch, across all sampled effects. These are nodes, not separate voices. No objective clipping or full session leak certification. Console monitored in site tests. |
 | Original worlds and global availability | Partial | No full Utopia run, IP gate, two march recordings, physical mobile, save quota matrix or full campaign sweep. |
-| Online deployment and official adoption | Deferred | Owner review required. No remote actions. |
 
 ### Performance
 
@@ -70,5 +69,3 @@ node preview.cjs site
 ```
 
 Set WORKSHOP_URL to http://127.0.0.1:41713/ in a second terminal. In PowerShell use `$env:WORKSHOP_URL='http://127.0.0.1:41713/'`. Run `node tests/demo.cjs`, `node tests/rescue.cjs`, `node tests/regional.cjs`, `node tests/bench.cjs` and `node tests/thousand.cjs --coarse`. Run the other named checks the same way. For profiles.cjs, build the four profiles in directories of the same names under one empty parent and pass that parent as its argument.
-
-The first reset test used legacy keys. The revised test checks scoped saved marks. The first rescue test toggled Hint off while a guide could already be present. The rerun reuses an active guide. A mismatched Firefox driver timed out, then the locally matched driver passed. First Windows rehearsal rejected CRLF files, then normalized inputs produced equal bytes in all four profiles. See [integration](INTEGRATION_GUIDE.md) and [findings](BUG_FIXES.md).
