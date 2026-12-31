@@ -87,5 +87,5 @@ write(
   'NOTICE.txt',
   'Block Puzzle by 혐규 (aaffffffffff123-lang)\nhttps://github.com/aaffffffffff123-lang/block-puzzle\n' +
     pin.commit +
-    '\nUnofficial free mod. Private evaluation. See CREDITS.md and embedded notices.\n',
+    '\nUnofficial free mod. See CREDITS.md and embedded notices.\n',
 );
